@@ -114,8 +114,7 @@ run = "move-node-to-workspace 3"
 # end tell'
 # '''
 
-# throwaway window: pass an explicit program so kitty skips its `shell` (no tmux)
-alt-enter = 'exec-and-forget open -n /Applications/Kitty.app --args zsh -l'
+alt-enter = 'exec-and-forget open -n /Applications/Kitty.app'
 alt-space = 'exec-and-forget cd "$HOME" && kitten quick-access-terminal'
 
 alt-b = 'exec-and-forget open -n /Applications/Firefox.app'
