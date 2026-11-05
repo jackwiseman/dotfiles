@@ -19,6 +19,7 @@ _cached_eval() {
   local cmd=$1; shift
   local cache="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/eval-cache"
   local bin_path="${commands[$cmd]}"
+  [[ -n "$bin_path" ]] || return 0
   local cache_file="$cache/${cmd}.zsh"
 
   [[ -d "$cache" ]] || mkdir -p "$cache"
@@ -29,6 +30,16 @@ _cached_eval() {
   fi
   source "$cache_file"
 }
+
+{{ if ne .chezmoi.os "darwin" -}}
+path=(
+	$HOME/.local/bin
+	$HOME/bin
+	$HOME/.cargo/bin
+	$GOPATH/bin
+	$path
+)
+{{- end }}
 
 _cached_eval zoxide init zsh --cmd cd
 _cached_eval tv init zsh
