@@ -1,0 +1,7 @@
+#!/bin/sh
+# Install the tools declared in ~/.config/mise/mise.toml; re-runs whenever it changes.
+# mise.toml hash: {{ include "dot_config/mise/mise.toml.tmpl" | sha256sum }}
+set -eu
+
+mise=$(command -v mise || echo "$HOME/.local/bin/mise")
+"$mise" install --yes

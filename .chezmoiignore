@@ -9,6 +9,7 @@ CLAUDE.local.md
 {{- end }}
 
 {{- if eq .osid "darwin" }}
+.chezmoiscripts/linux/**
 .config/sway
 .config/wpaperd
 {{- if eq .profile "minimal" }}

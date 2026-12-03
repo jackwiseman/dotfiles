@@ -1,0 +1,9 @@
+# Pinned mise release for the Linux bootstrap (.chezmoiscripts/linux). Only used
+# for the FIRST install on a fresh machine: after that `mise self-update` (run by
+# topgrade) keeps it current, so a stale pin is harmless. To bump, take the
+# version and both hashes from the release's SHASUMS256.txt.
+mise:
+  version: "2026.12.1"
+  sha256:
+    amd64: "54d8ad3a649752eebefb30d4e9bc6febc9f158fc6f472ff51a38e6a777c3a610"
+    arm64: "a82a02048e4802535fa703a2d197885f64a840c97bb5592ca81a1a020a9e864f"

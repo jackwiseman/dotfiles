@@ -41,6 +41,10 @@ path=(
 )
 {{- end }}
 
+# mise first: activation puts its tools on PATH (on linux that is every CLI
+# tool), so the evals below can find them.
+_cached_eval mise activate zsh
+
 _cached_eval zoxide init zsh --cmd cd
 _cached_eval tv init zsh
 
@@ -60,7 +64,6 @@ zle -N tv-empty-buffer _tv_empty_buffer
 fzf_default_completion=tv-empty-buffer
 
 _cached_eval atuin init zsh
-_cached_eval mise activate zsh
 
 {{ if eq .chezmoi.os "darwin" }}
 _cached_eval brew shellenv

@@ -1,0 +1,20 @@
+[tools]
+python = "latest"
+go = "latest"
+{{- if eq .chezmoi.os "linux" }}
+
+# Linux: mise is the installer for the CLI tools the shell config depends on.
+# macOS still gets these from brew (.chezmoidata/brew.yaml); drop this `if`
+# when the mac migrates. aqua backends verify checksums/cosign/SLSA.
+atuin = "latest"
+bat = "latest"
+delta = "latest"
+fd = "latest"
+fzf = "latest"
+jq = "latest"
+"aqua:neovim/neovim" = "latest"
+ripgrep = "latest"
+"github:joshmedeski/sesh" = "latest"
+television = "latest"
+zoxide = "latest"
+{{- end }}

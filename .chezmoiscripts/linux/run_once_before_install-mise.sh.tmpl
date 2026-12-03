@@ -1,0 +1,21 @@
+#!/bin/sh
+# Bootstrap mise on Linux from a pinned GitHub release, verified against the
+# sha256 committed in .chezmoidata/mise.yaml (no `curl | sh`). mise is then the
+# installer for every CLI tool in ~/.config/mise/mise.toml.
+set -eu
+
+bin="$HOME/.local/bin/mise"
+if [ -x "$bin" ] || command -v mise >/dev/null 2>&1; then
+    exit 0
+fi
+
+{{ $arch := index (dict "amd64" "x64" "arm64" "arm64") .chezmoi.arch -}}
+url="https://github.com/jdx/mise/releases/download/v{{ .mise.version }}/mise-v{{ .mise.version }}-linux-{{ $arch }}"
+sha="{{ index .mise.sha256 .chezmoi.arch }}"
+
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+curl -fsSL -o "$tmp" "$url"
+echo "$sha  $tmp" | sha256sum -c --quiet -
+mkdir -p "$(dirname "$bin")"
+install -m 0755 "$tmp" "$bin"
